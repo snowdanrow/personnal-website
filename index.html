@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人网站 - 欢迎光临</title>
+    <!-- Tailwind CSS v3 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- AOS - Animate On Scroll -->
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e40af',
+                        secondary: '#3b82f6',
+                        accent: '#60a5fa',
+                        light: '#eff6ff',
+                        dark: '#1e3a8a'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .text-shadow {
+                text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            }
+            .text-shadow-lg {
+                text-shadow: 0 4px 8px rgba(0,0,0,0.12), 0 2px 4px rgba(0,0,0,0.08);
+            }
+            .bg-glass {
+                background: rgba(255, 255, 255, 0.7);
+                backdrop-filter: blur(10px);
+                -webkit-backdrop-filter: blur(10px);
+            }
+            .transition-all-300 {
+                transition: all 0.3s ease;
+            }
+        }
+        
+        /* 自定义滚动条 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #93c5fd;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        
+        /* 平滑滚动 */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-800 bg-gray-50">
+    <!-- 导航栏 -->
+    <nav id="navbar" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 bg-transparent">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-primary">
+                <span class="text-white text-shadow-lg">我的网站</span>
+            </a>
+            
+            <!-- 桌面导航 -->
+            <div class="hidden md:flex space-x-8">
+                <a href="#home" class="text-white hover:text-accent transition-all-300 text-shadow">首页</a>
+                <a href="#about" class="text-white hover:text-accent transition-all-300 text-shadow">关于我</a>
+                <a href="#contact" class="text-white hover:text-accent transition-all-300 text-shadow">联系我</a>
+                <a href="#guestbook" class="text-white hover:text-accent transition-all-300 text-shadow">留言板</a>
+            </div>
+            
+            <!-- 移动端菜单按钮 -->
+            <button id="menu-toggle" class="md:hidden text-white focus:outline-none">
+                <i class="fa fa-bars text-2xl"></i>
+            </button>
+        </div>
+        
+        <!-- 移动端导航菜单 -->
+        <div id="mobile-menu" class="hidden md:hidden bg-glass absolute w-full">
+            <div class="container mx-auto px-4 py-3 flex flex-col space-y-3">
+                <a href="#home" class="text-primary hover:text-secondary transition-all-300 py-2">首页</a>
+                <a href="#about" class="text-primary hover:text-secondary transition-all-300 py-2">关于我</a>
+                <a href="#contact" class="text-primary hover:text-secondary transition-all-300 py-2">联系我</a>
+                <a href="#guestbook" class="text-primary hover:text-secondary transition-all-300 py-2">留言板</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 首页/欢迎区域 -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <!-- 背景图 -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/rc/pc/super_tool/d480b5753a4044d09513b7b0b27531f0~tplv-a9rns2rl98-image.image?lk3s=8e244e95&rcl=202603052322233EB48B471F7DFCF3AC56&rrcfp=f06b921b&x-expires=1775316157&x-signature=BlY3%2BXuCbXURoseWwjlE7RE4B1o%3D" 
+                 alt="背景" 
+                 class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-primary/30"></div>
+        </div>
+        
+        <!-- 欢迎内容 -->
+        <div class="container mx-auto px-4 z-10 text-center" data-aos="fade-up" data-aos-duration="1000">
+            <h1 class="text-5xl md:text-7xl font-bold text-white mb-6 animate-float text-shadow-lg">
+                欢迎光临
+            </h1>
+            <p class="text-xl md:text-2xl text-white mb-10 max-w-2xl mx-auto text-shadow">
+                感谢您访问我的个人网站，这里记录了我的生活、工作和兴趣爱好。
+            </p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#about" class="bg-white text-primary hover:bg-accent hover:text-white px-8 py-3 rounded-full font-medium transition-all-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    了解更多
+                </a>
+                <a href="#guestbook" class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-full font-medium transition-all-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                    留言给我
+                </a>
+            </div>
+        </div>
+        
+        <!-- 向下滚动指示 -->
+        <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <a href="#about" class="flex flex-col items-center">
+                <span class="mb-2 text-sm">向下滚动</span>
+                <i class="fa fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- 关于我 -->
+    <section id="about" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-primary mb-4">关于我</h2>
+                <div class="w-24 h-1 bg-accent mx-auto"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-primary mb-4">个人简介</h3>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            您好，我是一个热爱生活、积极向上的人。我喜欢探索新事物，结交新朋友，并且热衷于分享我的经验和知识。
+                        </p>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            在工作中，我认真负责，注重团队合作，善于解决问题。在生活中，我喜欢旅行、阅读和尝试各种美食。
+                        </p>
+                        <div class="flex flex-wrap gap-3">
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">热爱学习</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">团队合作</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">创新思维</span>
+                            <span class="bg-blue-100 text-primary px-3 py-1 rounded-full text-sm">积极向上</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-primary mb-4">我的爱好</h3>
+                        <ul class="space-y-4">
+                            <li class="flex items-start">
+                                <i class="fa fa-book text-accent mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">阅读</h4>
+                                    <p class="text-gray-600">喜欢阅读各类书籍，特别是文学、历史和科技类作品。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-plane text-accent mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">旅行</h4>
+                                    <p class="text-gray-600">热爱探索世界各地的自然风光和人文景观。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-code text-accent mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">编程</h4>
+                                    <p class="text-gray-600">喜欢学习新的编程语言和技术，开发有趣的项目。</p>
+                                </div>
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fa fa-music text-accent mt-1 mr-3"></i>
+                                <div>
+                                    <h4 class="font-semibold text-gray-800">音乐</h4>
+                                    <p class="text-gray-600">享受聆听各种类型的音乐，也喜欢学习乐器。</p>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 联系我 -->
+    <section id="contact" class="py-20 bg-light">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-primary mb-4">联系我</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    如果您有任何问题或建议，欢迎随时与我联系。我会尽快回复您的消息。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- 联系信息卡片 -->
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center" data-aos="fade-up" data-aos-delay="100">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-envelope text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">电子邮件</h3>
+                    <p class="text-gray-600">example@example.com</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center" data-aos="fade-up" data-aos-delay="200">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-phone text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">电话</h3>
+                    <p class="text-gray-600">+86 123 4567 8901</p>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 text-center" data-aos="fade-up" data-aos-delay="300">
+                    <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fa fa-map-marker text-2xl text-primary"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">地址</h3>
+                    <p class="text-gray-600">中国，北京市</p>
+                </div>
+            </div>
+            
+            <!-- 社交媒体链接 -->
+            <div class="mt-16 text-center" data-aos="fade-up">
+                <h3 class="text-2xl font-bold text-primary mb-6">关注我</h3>
+                <div class="flex justify-center space-x-6">
+                    <a href="#" class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                        <i class="fa fa-weixin text-xl"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                        <i class="fa fa-weibo text-xl"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                        <i class="fa fa-github text-xl"></i>
+                    </a>
+                    <a href="#" class="w-12 h-12 bg-white rounded-full shadow-lg flex items-center justify-center text-primary hover:bg-primary hover:text-white transition-all-300">
+                        <i class="fa fa-linkedin text-xl"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 留言板 -->
+    <section id="guestbook" class="py-20 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <h2 class="text-4xl font-bold text-primary mb-4">留言板</h2>
+                <div class="w-24 h-1 bg-accent mx-auto mb-6"></div>
+                <p class="text-gray-600 max-w-2xl mx-auto">
+                    欢迎在留言板上留下您的足迹和建议，我会认真阅读每一条留言。
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-12">
+                <!-- 留言表单 -->
+                <div data-aos="fade-right">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-primary mb-6">写下您的留言</h3>
+                        <form id="guestbook-form" class="space-y-6">
+                            <div>
+                                <label for="name" class="block text-gray-700 font-medium mb-2">姓名</label>
+                                <input type="text" id="name" name="name" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="请输入您的姓名" required>
+                            </div>
+                            <div>
+                                <label for="email" class="block text-gray-700 font-medium mb-2">电子邮件</label>
+                                <input type="email" id="email" name="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="请输入您的电子邮件" required>
+                            </div>
+                            <div>
+                                <label for="message" class="block text-gray-700 font-medium mb-2">留言内容</label>
+                                <textarea id="message" name="message" rows="5" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent" placeholder="请输入您的留言内容" required></textarea>
+                            </div>
+                            <button type="submit" class="w-full bg-primary text-white py-3 px-6 rounded-lg hover:bg-secondary transition-all-300 shadow-md hover:shadow-lg transform hover:-translate-y-1">
+                                提交留言
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <!-- 留言列表 -->
+                <div data-aos="fade-left">
+                    <div class="bg-light rounded-2xl p-8 shadow-lg">
+                        <h3 class="text-2xl font-bold text-primary mb-6">最近留言</h3>
+                        <div id="messages-container" class="space-y-6 max-h-96 overflow-y-auto">
+                            <!-- 留言将通过JavaScript动态添加 -->
+                            <div class="text-center text-gray-500 py-8" id="no-messages">
+                                暂无留言，快来成为第一个留言的人吧！
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="bg-primary text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <h4 class="text-xl font-bold mb-4">我的网站</h4>
+                    <p class="text-blue-200">
+                        感谢您的访问，希望您在这里度过愉快的时光。
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">快速链接</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-blue-200 hover:text-white transition-all-300">首页</a></li>
+                        <li><a href="#about" class="text-blue-200 hover:text-white transition-all-300">关于我</a></li>
+                        <li><a href="#contact" class="text-blue-200 hover:text-white transition-all-300">联系我</a></li>
+                        <li><a href="#guestbook" class="text-blue-200 hover:text-white transition-all-300">留言板</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">联系方式</h4>
+                    <ul class="space-y-2">
+                        <li class="flex items-center">
+                            <i class="fa fa-envelope mr-2"></i>
+                            <span class="text-blue-200">example@example.com</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-phone mr-2"></i>
+                            <span class="text-blue-200">+86 123 4567 8901</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fa fa-map-marker mr-2"></i>
+                            <span class="text-blue-200">中国，北京市</span>
+                        </li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-xl font-bold mb-4">关注我</h4>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-all-300">
+                            <i class="fa fa-weixin"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-all-300">
+                            <i class="fa fa-weibo"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-all-300">
+                            <i class="fa fa-github"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-blue-800 rounded-full flex items-center justify-center hover:bg-blue-700 transition-all-300">
+                            <i class="fa fa-linkedin"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-blue-800 mt-8 pt-8 text-center">
+                <p class="text-blue-200">
+                    &copy; 2025 我的个人网站. 保留所有权利.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 返回顶部按钮 -->
+    <button id="back-to-top" class="fixed bottom-8 right-8 bg-primary text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50 hover:bg-secondary">
+        <i class="fa fa-chevron-up"></i>
+    </button>
+
+    <!-- JavaScript -->
+    <script>
+        // 初始化AOS动画库
+        document.addEventListener('DOMContentLoaded', function() {
+            AOS.init({
+                duration: 800,
+                easing: 'ease-in-out',
+                once: true
+            });
+            
+            // 导航栏滚动效果
+            const navbar = document.getElementById('navbar');
+            const backToTop = document.getElementById('back-to-top');
+            
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-primary', 'shadow-lg');
+                    navbar.classList.remove('bg-transparent');
+                    
+                    backToTop.classList.remove('opacity-0', 'invisible');
+                    backToTop.classList.add('opacity-100', 'visible');
+                } else {
+                    navbar.classList.remove('bg-primary', 'shadow-lg');
+                    navbar.classList.add('bg-transparent');
+                    
+                    backToTop.classList.add('opacity-0', 'invisible');
+                    backToTop.classList.remove('opacity-100', 'visible');
+                }
+            });
+            
+            // 移动端菜单切换
+            const menuToggle = document.getElementById('menu-toggle');
+            const mobileMenu = document.getElementById('mobile-menu');
+            
+            menuToggle.addEventListener('click', function() {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // 移动端菜单项点击后关闭菜单
+            const mobileMenuItems = mobileMenu.querySelectorAll('a');
+            mobileMenuItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+            
+            // 返回顶部按钮
+            backToTop.addEventListener('click', function() {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+            
+            // 留言板功能
+            const guestbookForm = document.getElementById('guestbook-form');
+            const messagesContainer = document.getElementById('messages-container');
+            const noMessages = document.getElementById('no-messages');
+            
+            // 从localStorage加载留言
+            loadMessages();
+            
+            // 表单提交事件
+            guestbookForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const message = document.getElementById('message').value;
+                
+                // 创建留言对象
+                const newMessage = {
+                    id: Date.now(),
+                    name: name,
+                    email: email,
+                    message: message,
+                    date: new Date().toLocaleString('zh-CN')
+                };
+                
+                // 获取现有留言或创建空数组
+                let messages = JSON.parse(localStorage.getItem('guestbookMessages')) || [];
+                
+                // 添加新留言到数组开头
+                messages.unshift(newMessage);
+                
+                // 保存到localStorage
+                localStorage.setItem('guestbookMessages', JSON.stringify(messages));
+                
+                // 重置表单
+                guestbookForm.reset();
+                
+                // 重新加载留言
+                loadMessages();
+                
+                // 显示成功提示
+                showNotification('留言提交成功！', 'success');
+            });
+            
+            // 加载留言函数
+            function loadMessages() {
+                // 获取留言数据
+                const messages = JSON.parse(localStorage.getItem('guestbookMessages')) || [];
+                
+                // 清空留言容器
+                messagesContainer.innerHTML = '';
+                
+                // 检查是否有留言
+                if (messages.length === 0) {
+                    messagesContainer.appendChild(noMessages);
+                    return;
+                }
+                
+                // 添加留言到容器
+                messages.forEach(msg => {
+                    const messageElement = document.createElement('div');
+                    messageElement.className = 'bg-white p-6 rounded-lg shadow-md';
+                    messageElement.innerHTML = `
+                        <div class="flex justify-between items-start mb-3">
+                            <h4 class="font-bold text-primary">${escapeHtml(msg.name)}</h4>
+                            <span class="text-sm text-gray-500">${msg.date}</span>
+                        </div>
+                        <p class="text-gray-700">${escapeHtml(msg.message)}</p>
+                    `;
+                    messagesContainer.appendChild(messageElement);
+                });
+            }
+            
+            // HTML转义函数，防止XSS攻击
+            function escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            }
+            
+            // 显示通知函数
+            function showNotification(message, type) {
+                // 创建通知元素
+                const notification = document.createElement('div');
+                notification.className = `fixed top-24 right-4 px-6 py-3 rounded-lg shadow-lg z-50 transform transition-all duration-300 translate-x-full`;
+                
+                // 根据类型设置样式
+                if (type === 'success') {
+                    notification.classList.add('bg-green-500', 'text-white');
+                } else if (type === 'error') {
+                    notification.classList.add('bg-red-500', 'text-white');
+                } else {
+                    notification.classList.add('bg-blue-500', 'text-white');
+                }
+                
+                // 设置内容
+                notification.textContent = message;
+                
+                // 添加到页面
+                document.body.appendChild(notification);
+                
+                // 显示通知
+                setTimeout(() => {
+                    notification.classList.remove('translate-x-full');
+                }, 100);
+                
+                // 3秒后隐藏通知
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    
+                    // 动画结束后移除元素
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 300);
+                }, 3000);
+            }
+        });
+    </script>
+</body>
+</html>
